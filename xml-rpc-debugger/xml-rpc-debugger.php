@@ -5,7 +5,6 @@
  * Description:       Add a Tools page for sending XML-RPC requests to the site and inspecting the responses.
  * Version:           1.0
  * Requires at least: 6.6
- * Tested up to:      7.2
  * Author:            Jon Surrell
  * Author URI:        https://profiles.wordpress.org/jonsurrell/
  * License:           GPLv2 or later
@@ -15,6 +14,10 @@
  */
 
 namespace XML_RPC_Debugger;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 const SLUG    = 'xml-rpc-debugger';
 const VERSION = '1.0';
