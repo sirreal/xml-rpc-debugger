@@ -4,7 +4,7 @@
  * Plugin URI:        https://github.com/sirreal/xml-rpc-debugger
  * Description:       Add a Tools page for sending XML-RPC requests to the site and inspecting the responses.
  * Version:           1.0
- * Requires at least: 6.5
+ * Requires at least: 6.6
  * Tested up to:      7.2
  * Author:            Jon Surrell
  * Author URI:        https://profiles.wordpress.org/jonsurrell/
