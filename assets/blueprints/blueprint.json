@@ -1,0 +1,17 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/wp-admin/tools.php?page=xml-rpc-debugger",
+	"preferredVersions": {
+		"php": "8.4",
+		"wp": "latest"
+	},
+	"login": true,
+	"plugins": ["xml-rpc-debugger"],
+	"steps": [
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/mu-plugins/xml-rpc-without-auto-login.php",
+			"data": "<?php\n// Playground's auto-login redirects requests that have no login cookie. The XML-RPC Debugger sends requests without cookies.\nif ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST ) {\n\tadd_action(\n\t\t'init',\n\t\tfunction () {\n\t\t\tremove_action( 'init', 'playground_auto_login', 1 );\n\t\t},\n\t\t0\n\t);\n}\n"
+		}
+	]
+}
