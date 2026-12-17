@@ -1,0 +1,148 @@
+.xml-rpc-debugger {
+	--monospace-font-family:
+		ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono,
+		monospace;
+
+	&,
+	* {
+		box-sizing: border-box;
+	}
+
+	code,
+	pre {
+		font-family: var(--monospace-font-family);
+	}
+
+	pre {
+		background-color: #fff;
+		border: inset 1px;
+		padding: 0.2em 0.4em;
+	}
+
+	/* needs a reset */
+	code {
+		padding: 0;
+		margin: 0;
+		background: none;
+		font-size: inherit;
+	}
+
+	.error-holder {
+		padding: 1em;
+		background: pink;
+		white-space: pre;
+		overflow-x: auto;
+	}
+
+	.hasNodeValue {
+		&::after {
+			content: ": ";
+			color: initial;
+		}
+	}
+
+	.nodeValue {
+		border: none;
+		padding: 0;
+		display: inline-block;
+		background-color: #ddd;
+		margin: 0;
+		outline: 1px dotted #111;
+		vertical-align: top;
+		text-wrap: pretty;
+		overflow-wrap: break-word;
+	}
+
+	#xmlrpc-request {
+		width: 100%;
+		min-height: 400px;
+		font-family: var(--monospace-font-family);
+	}
+}
+
+.xml-rpc-debugger--grid {
+	display: grid;
+	grid-template-columns: 50% 50%;
+	grid-template-rows: auto;
+	row-gap: 0.2em;
+	column-gap: 0.4em;
+}
+
+.xml-tree {
+	border: inset 1px;
+	padding: 0.5em 0.5em 0.5em 1em;
+	color: black;
+	font-family: var(--monospace-font-family);
+	background: white;
+	margin: 0;
+
+	ul {
+		padding: 0 0 0 1em;
+		margin: 0;
+	}
+
+	li {
+		padding: 0;
+		margin: 0;
+		list-style: none;
+		position: relative;
+	}
+
+	.t1 code {
+		color: purple;
+		font-weight: bold;
+	}
+
+	.t2 .name {
+		color: black;
+		font-weight: bold;
+
+		text-wrap: pretty;
+		overflow-wrap: break-word;
+	}
+
+	.t2 .value {
+		color: blue;
+		font-weight: normal;
+
+		text-wrap: pretty;
+		overflow-wrap: break-word;
+		white-space: pre-wrap;
+	}
+
+	.t3 code,
+	.t4 code {
+		color: gray;
+	}
+
+	.t7 code,
+	.t8 code {
+		color: green;
+	}
+
+	.t10 code {
+		color: teal;
+	}
+
+	li:first-child::before {
+		position: absolute;
+		top: 0;
+		height: 0.7em;
+		left: -0.75em;
+		width: 0.5em;
+		border-style: none none solid solid;
+		content: "";
+		border-width: 0.1em;
+	}
+
+	li:not(:last-child)::after {
+		position: absolute;
+		top: 0;
+		bottom: -0.7em;
+		left: -0.75em;
+		width: 0.5em;
+		border-style: none none solid solid;
+		content: "";
+		border-width: 0.1em;
+	}
+}
