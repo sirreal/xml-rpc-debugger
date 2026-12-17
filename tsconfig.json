@@ -1,0 +1,17 @@
+{
+	"$schema": "https://json.schemastore.org/tsconfig.json",
+	"extends": ["@tsconfig/strictest/tsconfig"],
+	"compilerOptions": {
+		"checkJs": true,
+		"module": "NodeNext",
+		"rootDir": "xml-rpc-debugger",
+		"lib": ["DOM", "DOM.Iterable", "ESNext"],
+		"noEmit": true,
+		"paths": {
+			"@xml-rpc-debugger/print-xml-tree": [
+				"./xml-rpc-debugger/print-xml-tree.mjs"
+			]
+		}
+	},
+	"include": ["xml-rpc-debugger"]
+}

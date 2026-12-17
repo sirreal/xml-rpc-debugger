@@ -1,0 +1,4 @@
+/node_modules/
+/vendor/
+/xml-rpc-debugger.zip
+*.tsbuildinfo

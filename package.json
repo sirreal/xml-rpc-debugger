@@ -1,0 +1,18 @@
+{
+	"$schema": "https://json.schemastore.org/package.json",
+	"name": "xml-rpc-debugger",
+	"version": "1.0.0",
+	"description": "",
+	"private": true,
+	"scripts": {
+		"build": "zip -r xml-rpc-debugger xml-rpc-debugger"
+	},
+	"author": "sirreal",
+	"license": "GPL-2.0",
+	"devDependencies": {
+		"@biomejs/biome": "^2.5.15",
+		"@tsconfig/strictest": "^2.0.8",
+		"@typescript/lib-dom": "npm:@types/web@^0.0.349",
+		"typescript": "^6.0.3"
+	}
+}
