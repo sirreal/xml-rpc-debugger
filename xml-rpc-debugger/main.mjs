@@ -45,9 +45,15 @@ function removeWhitespaceText( doc ) {
 /**
  * Print the tree of an XML string, or its parse error with the error location.
  *
- * Chromium reports "line L at column C", counting columns in code points
- * from 1, and keeps the nodes parsed before the error, which are printed too.
- * The location pattern also matches Firefox's "Line Number L, Column C".
+ * Chromium reports "line L at column C" and Firefox reports
+ * "Line Number L, Column C". Both count columns in code points from 1.
+ *
+ * Chromium inserts a parsererror element, with the message in a div, as the
+ * first child of the root element and keeps the nodes parsed before the error,
+ * which are printed too. When the input has no root element, Chromium adds
+ * html and body elements to hold the parsererror element. Firefox returns
+ * the parsererror element as the root element. It contains the message text
+ * and a sourcetext element with Firefox's own excerpt.
  *
  * @param {string} text
  * @param {HTMLUListElement} ul
@@ -58,6 +64,7 @@ function showXml( text, ul, errorPre ) {
 	const doc = new DOMParser().parseFromString( text, 'application/xml' );
 	const parserError = doc.querySelector( 'parsererror' );
 	if ( parserError ) {
+		parserError.querySelector( 'sourcetext' )?.remove();
 		const message = (
 			parserError.querySelector( 'div' )?.textContent ??
 			parserError.textContent ??
@@ -79,7 +86,12 @@ function showXml( text, ul, errorPre ) {
 		}
 		errorPre.textContent = message + excerpt;
 		errorPre.hidden = false;
-		parserError.remove();
+		if ( parserError.parentNode === doc.documentElement ) {
+			parserError.remove();
+		} else {
+			// The browser created the root element to hold the error.
+			doc.documentElement.remove();
+		}
 	} else {
 		errorPre.hidden = true;
 	}
